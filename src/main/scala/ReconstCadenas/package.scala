@@ -6,21 +6,50 @@ package object ReconstCadenas {
   def reconstruirCadenaIngenuo(n: Int, o: Oraculo): Seq[Char] = {
     // recibe la longitud de la secuencia que hay que reconstruir (n), y un oraculo para esa secuencia
     // y devuelve la secuencia reconstruida
-    ???
+    def generar(k: Int): Seq[Seq[Char]] = k match {
+      case 0 => Seq(Seq())
+      case _ => for {
+        s <- generar(k - 1)
+        c <- alfabeto
+      } yield s :+ c
+    }
+    generar(n).find(o).get
   }
 
   def reconstruirCadenaMejorado(n: Int, o: Oraculo): Seq[Char] = {
     // recibe la longitud de la secuencia que hay que reconstruir (n), y un oraculo para esa secuencia
     // y devuelve la secuencia reconstruida
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
-    ???
+    def iterar(k: Int, sc: Seq[Seq[Char]]): Seq[Char] = {
+      val nuevos = for {
+        s <- sc
+        c <- alfabeto
+        w = s :+ c
+        if o(w)
+      } yield w
+      if (k == n) nuevos.head
+      else iterar(k + 1, nuevos)
+    }
+
+    iterar(1, Seq(Seq()))
   }
 
   def reconstruirCadenaTurbo(n: Int, o: Oraculo): Seq[Char] = {
     // recibe la longitud de la secuencia que hay que reconstruir (n, potencia de 2), y un oraculo para esa secuencia
     // y devuelve la secuencia reconstruida
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
-    ???
+    def iterar(k: Int, sc: Seq[Seq[Char]]): Seq[Char] = {
+      val dobles = for {
+        s1 <- sc
+        s2 <- sc
+        w = s1 ++ s2
+        if o(w)
+      } yield w
+      if (k == n) dobles.head
+      else iterar(k * 2, dobles)
+    }
+
+    iterar(2, alfabeto.map(Seq(_)))
   }
 
   def reconstruirCadenaTurboMejorada(n: Int, o: Oraculo): Seq[Char] = {
@@ -28,7 +57,27 @@ package object ReconstCadenas {
     // y devuelve la secuencia reconstruida
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
     // Usa el filtro para ir mas rapido
-    ???
+    def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
+      (0 to s.length - k).map(i => s.slice(i, i + k))
+
+    def filtrar(sc: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] = {
+      val conjunto = sc.toSet
+      for {
+        s1 <- sc
+        s2 <- sc
+        w = s1 ++ s2
+        if subcadenas(w, k).forall(conjunto)
+      } yield w
+    }
+
+    def iterar(k: Int, sc: Seq[Seq[Char]]): Seq[Char] = {
+      val candidatos = filtrar(sc, k / 2)
+      val validos = candidatos.filter(o)
+      if (k == n) validos.head
+      else iterar(k * 2, validos)
+    }
+
+    iterar(2, alfabeto.map(Seq(_)))
   }
 
   def reconstruirCadenaTurboAcelerada(n: Int, o: Oraculo): Seq[Char] = {
@@ -37,6 +86,25 @@ package object ReconstCadenas {
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
     // Usa el filtro para ir mas rapido
     // Usa arboles de sufijos para guardar Seq[Seq[Char]]
-    ???
+    def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
+      (0 to s.length - k).map(i => s.slice(i, i + k))
+
+    def filtrar(trie: Trie, sc: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] =
+      for {
+        s1 <- sc
+        s2 <- sc
+        w = s1 ++ s2
+        if subcadenas(w, k).forall(s => pertenece(s, trie))
+      } yield w
+
+    def iterar(k: Int, sc: Seq[Seq[Char]]): Seq[Char] = {
+      val trie = arbolDeSufijos(sc)
+      val candidatos = filtrar(trie, sc, k / 2)
+      val validos = candidatos.filter(o)
+      if (k == n) validos.head
+      else iterar(k * 2, validos)
+    }
+
+    iterar(2, alfabeto.map(Seq(_)))
   }
 }

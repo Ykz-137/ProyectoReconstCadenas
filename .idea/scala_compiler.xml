@@ -2,6 +2,6 @@
 <project version="4">
   <component name="ScalaCompilerConfiguration">
     <option name="separateProdTestSources" value="true" />
-    <profile name="sbt 1" modules="ProyectoReconstCadenas,ProyectoReconstCadenas.main,ProyectoReconstCadenas.test" />
+    <profile name="sbt 1" modules="ProyectoReconstCadenas,ProyectoReconstCadenas.main,ProyectoReconstCadenas.test,proyectoreconstcadenas_3139,proyectoreconstcadenas_3139.main,proyectoreconstcadenas_3139.test" />
   </component>
 </project>

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="df2127c4-1d89-4eae-889b-2bed1c51aa1c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/test/scala/Brenchmark.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sbt.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sbt.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/scala_compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/scala_compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.sbt" beforeDir="false" afterPath="$PROJECT_DIR$/build.sbt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/project/build.properties" beforeDir="false" afterPath="$PROJECT_DIR$/project/build.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/ArbolSufijos/package.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/ArbolSufijos/package.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/ReconstCadenas/package.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/ReconstCadenas/package.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/ReconstCadenasPar/package.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/ReconstCadenasPar/package.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/scala/Pruebas.sc" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/scala/Pruebas.sc" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExportToHTMLSettings">
+    <option name="OUTPUT_DIRECTORY" value="$PROJECT_DIR$/exportToHTML" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="SBT">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="proyectoreconstcadenas" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Ykz-137&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Ykz-137/ProyectoReconstCadenas.git&quot;,
+    &quot;accountId&quot;: &quot;39bd2c1f-72c7-4d12-a3e2-fc91fe1066ce&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.57065479478797" />
+      <entry key="MS500" value="3.7939251002187233" />
+      <entry key="S2" value="6.687411770999851" />
+      <entry key="S5" value="7.925159267849501" />
+      <entry key="S10" value="8.433215446735574" />
+      <entry key="S30" value="8.804071987776764" />
+      <entry key="S60" value="8.90112947853614" />
+      <entry key="M2" value="8.950463675542078" />
+      <entry key="M5" value="9.1382943897305" />
+      <entry key="M10" value="10.814089961456807" />
+      <entry key="M15" value="13.391456201390858" />
+      <entry key="M30" value="22.075663712188913" />
+      <entry key="H1" value="36.12085401753647" />
+      <entry key="H2" value="50.67724292169039" />
+      <entry key="H4" value="61.549778284208365" />
+      <entry key="D1" value="73.2925632289464" />
+      <entry key="W1" value="75.60512606696824" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.9552173398055686E-179" />
+      <entry key="S30" value="2.6940046853584405E-60" />
+      <entry key="S60" value="1.641342342522863E-30" />
+      <entry key="M2" value="1.2811488369907928E-15" />
+      <entry key="M5" value="1.1041798936386774E-6" />
+      <entry key="M10" value="0.001050799644860368" />
+      <entry key="M15" value="0.010335859843337533" />
+      <entry key="M30" value="0.1016654309160076" />
+      <entry key="H1" value="0.3188501700109438" />
+      <entry key="H2" value="0.5646681946160448" />
+      <entry key="H4" value="0.7514440728464401" />
+      <entry key="D1" value="0.9534899295667575" />
+      <entry key="W1" value="0.9932193196155383" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.5190524946126642" />
+      <entry key="MS500" value="3.6953129955746875" />
+      <entry key="S2" value="6.620826582157772" />
+      <entry key="S5" value="7.891817625144296" />
+      <entry key="S10" value="8.415206921254883" />
+      <entry key="S30" value="8.797747883938085" />
+      <entry key="S60" value="8.897925665594531" />
+      <entry key="M2" value="8.94885046075469" />
+      <entry key="M5" value="9.137304489484407" />
+      <entry key="M10" value="10.812901840668232" />
+      <entry key="M15" value="13.398603794917442" />
+      <entry key="M30" value="22.17333953907882" />
+      <entry key="H1" value="36.43615637057462" />
+      <entry key="H2" value="51.23943304863818" />
+      <entry key="H4" value="62.29973756011933" />
+      <entry key="D1" value="74.24576324674344" />
+      <entry key="W1" value="76.59830280132758" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectCodeStyleSettingsMigration">
+    <option name="version" value="2" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3McTnnvIKH0dBOgAtHpNN2lvZnc" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Brenchmark.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/ykz/IdeaProjects/ProyectoReconstCadenas/build.sbt",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Facets",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/scala/Oraculo" />
+      <recent name="$PROJECT_DIR$/src/main/scala/common" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="ProyectoReconstCadenas" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="ProyectoReconstCadenas" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="df2127c4-1d89-4eae-889b-2bed1c51aa1c" name="Changes" comment="" />
+      <created>1795649028844</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795649028844</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
