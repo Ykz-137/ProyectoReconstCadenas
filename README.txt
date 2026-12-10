@@ -5,7 +5,7 @@ Grupo 5
 ==============================================================
 
 INTEGRANTES:
-- Andrés Felipe Rodríguez García (202539555)
+- Joseph David Terreros López (202521011)
 - Frank Leonardo Silva Castillo (202517614)
 - Yoskar Alomía Alvarado (202521297)
 - Carlos Andrés Meneses Lanten (202516714)
