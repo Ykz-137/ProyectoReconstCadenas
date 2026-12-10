@@ -32,13 +32,16 @@ object Brenchmark {
   def faltaHeap(nombre: String, n: Int): Boolean =
     nombre == "Ingenuo" && n >= 12 && heapMb < 7000
 
-  // En tamaños grandes una sola pasada ya dura minutos asi que se mide una vez, sin calentamiento
+  // En tamaños grandes cada pasada dura minutos: un calentamiento y una medicion, porque repetir
+  // 3 veces serian horas y medir en frio le carga la compilacion JIT al primer algoritmo medido
   def medidorPara(n: Int) =
     if (n >= 512)
       config(
+        Key.exec.minWarmupRuns := 1,
+        Key.exec.maxWarmupRuns := 1,
         Key.exec.benchRuns := 1,
         Key.verbose := false
-      ).withWarmer(Warmer.Zero)
+      ).withWarmer(new Warmer.Default)
     else
       config(
         Key.exec.minWarmupRuns := 1,
