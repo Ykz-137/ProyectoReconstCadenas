@@ -5,64 +5,123 @@ import ReconstCadenasPar.*
 import scala.util.Random
 import org.scalameter.*
 
-// Ejecutar con:  sbt "Test/runMain Brenchmark"
+// Ejecutar con:  sbt "Test/runMain Brenchmark [costoOraculoMs umbral n1 n2 ...]"
+//   costoOraculoMs: ms de espera por cada consulta al oraculo (defecto 0)
+//   umbral: cantidad a partir de la cual las versiones paralelas usan .par (defecto 64)
+//   n1 n2 ...: tamanos a medir (defecto potencias de 2 hasta 1024)
+//
+// Nota sobre el heap, el ingenuo materializa las 4^n cadenas, asi que n=12 pide 8 GB de ram mas o menos.
+// El JVM de pruebas arranca con -Xmx4g (build.sbt) y con ese heap la celda de n=12 sale como OOM
+// y el benchmark continua; para medirla hay que correr con un heap mayor.
 object Brenchmark {
 
-  val random = new Random(42) // semilla fija: mismas secuencias en cada corrida
+  // Semilla fija por tamaño: la misma cadena en cada corrida, aunque midas un n suelto
+  def secAlAzar(long: Int): Seq[Char] = {
+    val r = new Random(42 + long)
+    Seq.fill(long)(alfabeto(r.nextInt(4)))
+  }
 
-  def secAlAzar(long: Int): Seq[Char] =
-    Seq.fill(long)(alfabeto(random.nextInt(4)))
+  // Topes que medi en mi pc (no intente 2048 ni 4096, no da el pc)
+  val maxIngenuo = 12 // 4^n candidatos
+  val maxResto = 1024
 
-  val costoOraculo = 1
-  val umbral = 16
+  def esPotenciaDe2(n: Int): Boolean = n > 0 && (n & (n - 1)) == 0
 
-  // Pocas repeticiones: cada llamada al oraculo duerme costoOraculo ms,
-  // asi que repetir mucho hace que el benchmark tarde horas.
-  val medidor = config(
-    Key.exec.minWarmupRuns := 1,
-    Key.exec.maxWarmupRuns := 2,
-    Key.exec.benchRuns := 3,
-    Key.verbose := false
-  ).withWarmer(new Warmer.Default)
+  // El ingenuo en n=12 abarca 4^12 secuencias: con menos de 8 GB el JVM se queda sin memoria
+  val heapMb = Runtime.getRuntime.maxMemory() / (1024 * 1024)
+  def faltaHeap(nombre: String, n: Int): Boolean =
+    nombre == "Ingenuo" && n >= 12 && heapMb < 7000
 
-  def medir(codigo: => Any): Double =
-    medidor.measure { codigo }.value
+  // En tamaños grandes una sola pasada ya dura minutos asi que se mide una vez, sin calentamiento
+  def medidorPara(n: Int) =
+    if (n >= 512)
+      config(
+        Key.exec.benchRuns := 1,
+        Key.verbose := false
+      ).withWarmer(Warmer.Zero)
+    else
+      config(
+        Key.exec.minWarmupRuns := 1,
+        Key.exec.maxWarmupRuns := 2,
+        Key.exec.benchRuns := 3,
+        Key.verbose := false
+      ).withWarmer(new Warmer.Default)
 
-  // Mide solo si n <= max; si no, imprime "-" (evita correr lo que no termina)
-  def celda(n: Int, max: Int)(codigo: => Any): String =
-    if (n <= max) f"${medir(codigo)}%.2f" else "-"
+  // Devuelve none si la medicion no cabe en el heap, para que una celda perdida no dañe la tabla
+  def medir(n: Int, codigo: => Any): Option[Double] =
+    try Some(medidorPara(n).measure { codigo }.value)
+    catch {
+      case _: OutOfMemoryError => System.gc(); None
+      case e: java.util.concurrent.ExecutionException
+        if e.getCause.isInstanceOf[OutOfMemoryError] => System.gc(); None
+    }
 
-  // Limites segun cuantas llamadas al oraculo hace cada algoritmo
-  val maxIngenuo = 8     // 4^n candidatos
-  val maxMejorado = 64
-  val maxTurbo = 64
-  val maxFiltrados = 512 // TurboMejorada y TurboAcelerada
+  // Una fila de la tabla: n, algoritmo, tiempo secuencial, tiempo paralelo y aceleracion
+  def fila(n: Int, nombre: String, max: Int, pot2: Boolean,
+           fSec: => Any, fPar: => Any): String = {
+    val motivo: Option[String] =
+      if (n > max) Some(s"! supera tope $max")
+      else if (pot2 && !esPotenciaDe2(n)) Some("! n no es potencia de 2")
+      else if (faltaHeap(nombre, n)) Some("! Necesita 8 GB aprox de heap")
+      else None
+
+    val tSec: Option[Double] = if (motivo.isEmpty) medir(n, fSec) else None
+    val tPar: Option[Double] = if (motivo.isEmpty) medir(n, fPar) else None
+
+    def texto(t: Option[Double]): String = t match {
+      case Some(v) => f"$v%.2f"
+      case None    => motivo.fold("- (OOM)")(m => s"- ($m)")
+    }
+
+    val aceleracion = (tSec, tPar) match {
+      case (Some(s), Some(p)) if p > 0 && s > 0 => f"${s / p}%.2f"
+      case _                                    => "-"
+    }
+
+    f"$n%5d  $nombre%-16s ${texto(tSec)}%14s ${texto(tPar)}%14s $aceleracion%10s"
+  }
 
   def main(args: Array[String]): Unit = {
-    // potencias de 2, porque las versiones Turbo lo exigen
-    val ns = Seq(4, 8, 16, 32, 64, 128, 256, 512)
-    val secuencias = ns.map(n => (n, secAlAzar(n)))
+    val costoOraculo = if (args.length > 0) args(0).toInt else 0
+    val umbral = if (args.length > 1) args(1).toInt else 64
+    val ns =
+      if (args.length > 2) args.drop(2).map(_.toInt).toSeq
+      else Seq(4, 8, 16, 32, 64, 128, 256, 512, 1024)
 
-    println("n\tIngenuo\tMejorado\tTurbo\tTurboMej\tTurboAc\t" +
-      "IngenuoPar\tMejoradoPar\tTurboPar\tTurboMejPar\tTurboAcPar")
+    println(s"Heap maximo de la JVM: $heapMb MB")
+    println(s"costoOraculo=$costoOraculo ms  umbral=$umbral  " +
+      "repeticiones: 1 calentamiento + 3 hasta n=256, 1 sola desde n=512")
+    println()
 
-    for ((n, sec) <- secuencias) {
+    println(f"${"n"}%5s  ${"algoritmo"}%-16s ${"tSec(ms)"}%14s ${"tPar(ms)"}%14s ${"aceleracion"}%10s")
+
+    for (n <- ns) {
+      // La MISMA secuencia y el MISMO oraculo para secuencial y paralelo
+      val sec = secAlAzar(n)
       val o = crearOraculo(costoOraculo)(sec)
 
-      val fila = Seq(
-        celda(n, maxIngenuo)(reconstruirCadenaIngenuo(n, o)),
-        celda(n, maxMejorado)(reconstruirCadenaMejorado(n, o)),
-        celda(n, maxTurbo)(reconstruirCadenaTurbo(n, o)),
-        celda(n, maxFiltrados)(reconstruirCadenaTurboMejorada(n, o)),
-        celda(n, maxFiltrados)(reconstruirCadenaTurboAcelerada(n, o)),
-        celda(n, maxIngenuo)(reconstruirCadenaIngenuoPar(umbral)(n, o)),
-        celda(n, maxMejorado)(reconstruirCadenaMejoradoPar(umbral)(n, o)),
-        celda(n, maxTurbo)(reconstruirCadenaTurboPar(umbral)(n, o)),
-        celda(n, maxFiltrados)(reconstruirCadenaTurboMejoradaPar(umbral)(n, o)),
-        celda(n, maxFiltrados)(reconstruirCadenaTurboAceleradaPar(umbral)(n, o))
+      val casos: Seq[(String, Int, Boolean, () => Any, () => Any)] = Seq(
+        ("Ingenuo", maxIngenuo, false,
+          () => reconstruirCadenaIngenuo(n, o),
+          () => reconstruirCadenaIngenuoPar(umbral)(n, o)),
+        ("Mejorado", maxResto, false,
+          () => reconstruirCadenaMejorado(n, o),
+          () => reconstruirCadenaMejoradoPar(umbral)(n, o)),
+        ("Turbo", maxResto, true,
+          () => reconstruirCadenaTurbo(n, o),
+          () => reconstruirCadenaTurboPar(umbral)(n, o)),
+        ("TurboMejorada", maxResto, true,
+          () => reconstruirCadenaTurboMejorada(n, o),
+          () => reconstruirCadenaTurboMejoradaPar(umbral)(n, o)),
+        ("TurboAcelerada", maxResto, true,
+          () => reconstruirCadenaTurboAcelerada(n, o),
+          () => reconstruirCadenaTurboAceleradaPar(umbral)(n, o))
       )
 
-      println((n.toString +: fila).mkString("\t"))
+      for ((nombre, max, pot2, fSec, fPar) <- casos)
+        println(fila(n, nombre, max, pot2, fSec(), fPar()))
+
+      println()
     }
   }
 }
