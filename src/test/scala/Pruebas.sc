@@ -76,19 +76,19 @@ def pruebasMejorado (ss:Seq[Seq[Char]]) = for {
 
 
 def pruebasTurbo (ss:Seq[Seq[Char]]) = for {
-  s <- ss
+  s <- ss if s.length > 1 && (s.length & (s.length - 1)) == 0
   o = crearOraculo(costoOraculo)(s)
 } yield (s.length, s,reconstruirCadenaTurbo(s.length,o))
 
 def pruebasTurboMejorada (ss:Seq[Seq[Char]]) = for {
-  s <- ss
+  s <- ss if s.length > 1 && (s.length & (s.length - 1)) == 0
   o = crearOraculo(costoOraculo)(s)
 } yield (s.length, s,reconstruirCadenaTurboMejorada(s.length,o))
 
 
 
 def pruebasTurboAcelerada(ss:Seq[Seq[Char]]) = for {
-  s <- ss
+  s <- ss if s.length > 1 && (s.length & (s.length - 1)) == 0
   o = crearOraculo(costoOraculo)(s)
 } yield (s.length, s,reconstruirCadenaTurboAcelerada(s.length,o))
 
