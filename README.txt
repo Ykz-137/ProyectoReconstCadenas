@@ -9,7 +9,7 @@ INTEGRANTES
 - Joseph David Terreros López (202521011)
 - Frank Leonardo Silva Castillo (202517614)
 - Yoskar Alomía Alvarado (202521297)
-- Carlos Andrés Meneses Lanten (202516714)
+- Carlos Andrés Meneses Llantén (202516714)
 
 PROFESOR: Juan Francisco Díaz Frías
 
@@ -33,9 +33,10 @@ src/main/scala/
                                      IngenuoPar, MejoradoPar, TurboPar,
                                      TurboMejoradaPar y TurboAceleradaPar
 src/test/scala/
-  Pruebas.sc                         Script de ejemplo del enunciado (solo versiones
-                                     secuenciales, sin verificación automática;
-                                     no es nuestra suite)
+  Pruebas.sc                         Script de ejemplo del enunciado; al inicio se le
+                                     agregaron los casos de IA de §5.3 (gt, aaaa y
+                                     acac sobre las diez versiones). No es nuestra
+                                     suite: no verifica con contadores, solo imprime
   PruebasFuncionales.scala           Suite funcional del grupo: compara por igualdad
                                      las 10 versiones contra la cadena original
   Brenchmark.scala                   Medición de tiempos secuencial vs. paralelo con
@@ -74,14 +75,15 @@ build.sbt).
    sobre las 10 versiones. Cada línea imprime OK, falla, o "no se prueba" cuando
    la función tiene tope de tamaño o exige n potencia de 2. Dura menos de un minuto.
 
-   Para incluir también 512 y 1024 (tarda decenas de minutos):
+   Para incluir también 512 y 1024 (la corrida completa tarda unos 8 minutos):
 
    $ sbt "Test/runMain PruebasFuncionales completo"
 
 3. SCRIPT DEL ENUNCIADO (Pruebas.sc)
 
    Abrirlo en IntelliJ (src/test/scala/Pruebas.sc) y ejecutarlo como worksheet.
-   Incluye tamaños muy grandes (hasta 4096), por lo que puede tardar mucho.
+   Arriba están los tres casos de IA de §5.3; después vienen las pruebas del
+   enunciado, con tamaños de hasta 4096, por lo que puede tardar mucho.
 
 4. BENCHMARK (tiempos y aceleración)
 
@@ -94,10 +96,10 @@ build.sbt).
 
    Ejemplos:
 
-   $ sbt "Test/runMain Brenchmark"                    (todos los tamaños, tarda horas)
-   $ sbt "Test/runMain Brenchmark 0 64 4 8 16 32 64 128 256"   (tabla 4.3.1, ~2 min)
-   $ sbt "Test/runMain Brenchmark 0 64 512"           (fila de 512)
-   $ sbt "Test/runMain Brenchmark 0 64 1024"          (fila de 1024, ~4 h)
+   $ sbt "Test/runMain Brenchmark"                    (todos los tamaños, ~25 min)
+   $ sbt "Test/runMain Brenchmark 0 64 4 8 16 32 64 128 256"   (tabla 4.3.1, ~1 min)
+   $ sbt "Test/runMain Brenchmark 0 64 512"           (fila de 512, ~2 min)
+   $ sbt "Test/runMain Brenchmark 0 64 1024"          (fila de 1024, ~20 min)
    $ sbt "Test/runMain Brenchmark 1 64 16 32 64"      (oráculo con costo de 1 ms)
 
    También existe el alias `sbt bench`, equivalente a "Test/runMain Brenchmark".
