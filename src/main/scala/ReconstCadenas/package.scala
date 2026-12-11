@@ -66,7 +66,7 @@ package object ReconstCadenas {
         s1 <- sc
         s2 <- sc
         w = s1 ++ s2
-        if subcadenas(w, k).forall(conjunto)
+        if (0 to w.length - k).forall(i => conjunto(w.slice(i, i + k)))
       } yield w
     }
 
@@ -94,7 +94,7 @@ package object ReconstCadenas {
         s1 <- sc
         s2 <- sc
         w = s1 ++ s2
-        if subcadenas(w, k).forall(s => pertenece(s, trie))
+        if (0 to w.length - k).forall(i => pertenece(w.slice(i, i + k), trie))
       } yield w
 
     def iterar(k: Int, sc: Seq[Seq[Char]]): Seq[Char] = {
