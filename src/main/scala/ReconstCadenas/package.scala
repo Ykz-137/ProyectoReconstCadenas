@@ -57,9 +57,6 @@ package object ReconstCadenas {
     // y devuelve la secuencia reconstruida
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
     // Usa el filtro para ir mas rapido
-    def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
-      (0 to s.length - k).map(i => s.slice(i, i + k))
-
     def filtrar(sc: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] = {
       val conjunto = sc.toSet
       for {
@@ -86,9 +83,6 @@ package object ReconstCadenas {
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
     // Usa el filtro para ir mas rapido
     // Usa arboles de sufijos para guardar Seq[Seq[Char]]
-    def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
-      (0 to s.length - k).map(i => s.slice(i, i + k))
-
     def filtrar(trie: Trie, sc: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] =
       for {
         s1 <- sc

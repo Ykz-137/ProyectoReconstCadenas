@@ -75,9 +75,6 @@ package object ReconstCadenasPar {
     // y devuelve la secuencia reconstruida
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
     // Usa paralelismo de tareas y/o datos
-    def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
-      (0 to s.length - k).map(i => s.slice(i, i + k))
-
     def filtrarPar(sc: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] = {
       val conjunto = sc.toSet
       val (mitad1, mitad2) = sc.splitAt(sc.length / 2)
@@ -129,9 +126,6 @@ package object ReconstCadenasPar {
     // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
     // Usa arboles de sufijos para guardar Seq[Seq[Char]]
     // Usa paralelismo de tareas y/o datos
-    def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
-      (0 to s.length - k).map(i => s.slice(i, i + k))
-
     def filtrar(trie: Trie, sc: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] =
       for {
         s1 <- sc
