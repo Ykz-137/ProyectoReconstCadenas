@@ -1,5 +1,7 @@
-import Oraculo._
-import ReconstCadenas._
+import Oraculo.*
+import ReconstCadenas.*
+import ReconstCadenasPar.{reconstruirCadenaTurboAceleradaPar, reconstruirCadenaTurboMejoradaPar, reconstruirCadenaTurboPar}
+
 import scala.util.Random
 
 val random = new Random()
@@ -26,6 +28,28 @@ val or_3=crearOraculo(costoOraculo)(sec3)
 reconstruirCadenaIngenuo(sec1.length, or_1)
 reconstruirCadenaIngenuo(sec2.length, or_2)
 reconstruirCadenaIngenuo(sec3.length, or_3)
+
+//Casos de IA
+val casos = List("gt", "aaaa", "acac").map(_.toList)
+
+for (s <- casos) {
+  val n = s.length
+  val o = crearOraculo(1)(s)
+  val t0 = System.nanoTime
+  val ok = List(
+    reconstruirCadenaIngenuo(n, o),
+    reconstruirCadenaMejorado(n, o),
+    reconstruirCadenaTurbo(n, o),
+    reconstruirCadenaTurboMejorada(n, o),
+    reconstruirCadenaTurboAcelerada(n, o),
+    reconstruirCadenaTurboPar(1)(n, o),
+    reconstruirCadenaTurboPar(Int.MaxValue)(n, o),
+    reconstruirCadenaTurboMejoradaPar(1)(n, o),
+    reconstruirCadenaTurboAceleradaPar(1)(n, o),
+    reconstruirCadenaTurboAceleradaPar(Int.MaxValue)(n, o)
+  ).forall(_ == s)
+  println(s"${s.mkString}: $ok en ${(System.nanoTime - t0) / 1000000} ms")
+}
 
 def secsCortasParaPruebas(n:Int):Seq[Seq[Char]] = for {
   i <- 1 to n
