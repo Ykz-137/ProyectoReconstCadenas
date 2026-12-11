@@ -1,10 +1,11 @@
 ==============================================================
-PROYECTO: RECONSTRUCCIÓN DE CADENAS (PRC)
+PROYECTO: EL PROBLEMA DE LA RECONSTRUCCIÓN DE CADENAS (PRC)
 Fundamentos de Programación Funcional y Concurrente (750013C)
-Grupo 5
+Escuela de Ingeniería de Sistemas y Computación - Universidad del Valle
+Grupo 5 - Diciembre de 2026
 ==============================================================
 
-INTEGRANTES:
+INTEGRANTES
 - Joseph David Terreros López (202521011)
 - Frank Leonardo Silva Castillo (202517614)
 - Yoskar Alomía Alvarado (202521297)
@@ -13,94 +14,129 @@ INTEGRANTES:
 PROFESOR: Juan Francisco Díaz Frías
 
 ==============================================================
-ESTRUCTURA DEL PROYECTO
+CONTENIDO DEL ARCHIVO ENTREGADO
 ==============================================================
 
-src/
-├── main/scala/
-│   ├── common/package.scala          # Utilidades de paralelismo (provisto)
-│   ├── Oraculo/package.scala         # Definición del oráculo (provisto)
-│   ├── ArbolSufijos/package.scala    # Implementación de Trie y árbol de sufijos
-│   ├── ReconstCadenas/package.scala  # Versiones secuenciales (5 algoritmos)
-│   └── ReconstCadenasPar/package.scala # Versiones paralelas (5 algoritmos)
-└── test/scala/
-    ├── Pruebas.sc                    # Pruebas funcionales con println
-    └── Benchmark.scala               # Mediciones de rendimiento con ScalaMeter
+Informe_del_proyecto.pdf             Informe del proyecto (descripción, corrección,
+                                     pruebas, análisis de rendimiento y uso de IA)
+Readme.txt                           Este archivo
+build.sbt                            Configuración de sbt y dependencias
+project/build.properties             Versión de sbt (1.10.7)
+src/main/scala/
+  common/package.scala               Utilidades de paralelismo de tareas (provisto)
+  Oraculo/package.scala              alfabeto, tipo Oraculo y crearOraculo (provisto)
+  ArbolSufijos/package.scala         Trie (Nodo/Hoja) y funciones pertenece,
+                                     adicionar y arbolDeSufijos
+  ReconstCadenas/package.scala       Versiones secuenciales: reconstruirCadenaIngenuo,
+                                     Mejorado, Turbo, TurboMejorada y TurboAcelerada
+  ReconstCadenasPar/package.scala    Versiones paralelas (reciben `umbral`):
+                                     IngenuoPar, MejoradoPar, TurboPar,
+                                     TurboMejoradaPar y TurboAceleradaPar
+src/test/scala/
+  Pruebas.sc                         Script de ejemplo del enunciado (solo versiones
+                                     secuenciales, sin verificación automática;
+                                     no es nuestra suite)
+  PruebasFuncionales.scala           Suite funcional del grupo: compara por igualdad
+                                     las 10 versiones contra la cadena original
+  Brenchmark.scala                   Medición de tiempos secuencial vs. paralelo con
+                                     org.scalameter (genera las tablas del informe)
 
-build.sbt                             # Configuración de SBT y dependencias
+Los cinco paquetes (ArbolSufijos, ReconstCadenas, ReconstCadenasPar, common y
+Oraculo) corren en conjunto, dentro de la estructura src/main/scala de IntelliJ.
 
 ==============================================================
 REQUISITOS
 ==============================================================
 
-- Java JDK 11 o superior
-- Scala 3.3.4 (o versión compatible)
-- SBT 1.9.x o superior
+- JDK 17 o superior (las mediciones del informe se hicieron con Temurin JDK 21)
+- sbt 1.10.x
+- Scala 3.10.1 (la descarga sbt automáticamente según build.sbt)
+- Dependencias (las resuelve sbt): scala-parallel-collections 1.2.0 y
+  scalameter-core 0.21 (solo para pruebas y benchmarks)
 
 ==============================================================
 INSTRUCCIONES DE EJECUCIÓN
 ==============================================================
 
-1. PRUEBAS FUNCIONALES (verificar que funciona):
+Todos los comandos se ejecutan desde la carpeta raíz del proyecto (donde está
+build.sbt).
 
-   Opción A - Worksheet de IntelliJ:
-   - Abrir src/test/scala/Pruebas.sc
-   - Presionar Ctrl+Shift+F10 (o botón de ejecución)
-   - Verificar que todos los assert pasen sin errores
-
-   Opción B - Consola SBT:
-   $ sbt
-   > test:console
-   scala> :load src/test/scala/Pruebas.sc
-
-2. BENCHMARK (medir tiempos):
-
-   $ sbt "test:runMain Benchmark"
-
-   Nota: El benchmark puede tardar varios minutos dependiendo del
-   hardware. Los resultados se imprimen en consola en formato de
-   tabla separada por tabulaciones.
-
-3. COMPILACIÓN LIMPIA:
+1. COMPILAR
 
    $ sbt clean compile
 
+2. PRUEBAS FUNCIONALES (suite del grupo)
+
+   $ sbt "Test/runMain PruebasFuncionales"
+
+   Prueba 6 formas de cadena (n = 1, n = 2, un solo símbolo, periódica, símbolo
+   distinto al final, aleatoria con semilla fija) y los tamaños 4, 8, ..., 256
+   sobre las 10 versiones. Cada línea imprime OK, falla, o "no se prueba" cuando
+   la función tiene tope de tamaño o exige n potencia de 2. Dura menos de un minuto.
+
+   Para incluir también 512 y 1024 (tarda decenas de minutos):
+
+   $ sbt "Test/runMain PruebasFuncionales completo"
+
+3. SCRIPT DEL ENUNCIADO (Pruebas.sc)
+
+   Abrirlo en IntelliJ (src/test/scala/Pruebas.sc) y ejecutarlo como worksheet.
+   Incluye tamaños muy grandes (hasta 4096), por lo que puede tardar mucho.
+
+4. BENCHMARK (tiempos y aceleración)
+
+   $ sbt "Test/runMain Brenchmark [costoOraculoMs] [umbral] [n1 n2 ...]"
+
+   - costoOraculoMs: milisegundos de espera por consulta al oráculo (defecto 0)
+   - umbral: tamaño de SC a partir del cual las versiones paralelas usan
+     paralelismo (defecto 64)
+   - n1 n2 ...: tamaños a medir (defecto 4, 8, 16, ..., 1024)
+
+   Ejemplos:
+
+   $ sbt "Test/runMain Brenchmark"                    (todos los tamaños, tarda horas)
+   $ sbt "Test/runMain Brenchmark 0 64 4 8 16 32 64 128 256"   (tabla 4.3.1, ~2 min)
+   $ sbt "Test/runMain Brenchmark 0 64 512"           (fila de 512)
+   $ sbt "Test/runMain Brenchmark 0 64 1024"          (fila de 1024, ~4 h)
+   $ sbt "Test/runMain Brenchmark 1 64 16 32 64"      (oráculo con costo de 1 ms)
+
+   También existe el alias `sbt bench`, equivalente a "Test/runMain Brenchmark".
+
+   La salida es una tabla con n, algoritmo, tiempo secuencial (ms), tiempo
+   paralelo (ms) y aceleración (secuencial / paralelo). La JVM de pruebas arranca
+   con -Xmx4g (definido en build.sbt). El Ingenuo en n = 12 necesita unos 8 GB de
+   heap; con -Xmx4g esa celda se reporta como no medida en lugar de abortar.
+
 ==============================================================
-DESCRIPCIÓN DE ARCHIVOS ENTREGADOS
+USO DE LAS FUNCIONES DESDE UN SCRIPT O LA CONSOLA
 ==============================================================
 
-1. Informe del proyecto.pdf
-   Documento formal con descripción, corrección, pruebas y análisis.
+   import Oraculo._
+   import ReconstCadenas._
+   import ReconstCadenasPar._
 
-2. src/main/scala/ArbolSufijos/package.scala
-   Implementación del árbol de sufijos (Trie) con funciones:
-   - pertenece(s, t): verifica si s está en el trie t
-   - adicionar(s, t): inserta s en el trie t
-   - arbolDeSufijos(ss): construye árbol de sufijos desde secuencia
+   val sec = Seq('g','a','a','t','c','c','a','g')
+   val o   = crearOraculo(1)(sec)                  // oráculo con costo de 1 ms
 
-3. src/main/scala/ReconstCadenas/package.scala
-   Implementaciones secuenciales:
-   - reconstruirCadenaIngenuo: fuerza bruta O(4^n)
-   - reconstruirCadenaMejorado: incremental O(n^2) promedio
-   - reconstruirCadenaTurbo: duplicación de tamaño (log n iteraciones)
-   - reconstruirCadenaTurboMejorada: filtrado previo sin oráculo
-   - reconstruirCadenaTurboAcelerada: usa árbol de sufijos
-
-4. src/main/scala/ReconstCadenasPar/package.scala
-   Versiones paralelas de los 5 algoritmos anteriores con parámetro
-   de umbral para decidir paralelización.
-
-5. src/test/scala/Pruebas.sc
-   Casos de prueba funcionales con verificación de resultados.
-
-6. src/test/scala/Benchmark.scala
-   Medición de tiempos con org.scalameter para análisis comparativo.
+   reconstruirCadenaTurboAcelerada(sec.length, o)  // versión secuencial
+   reconstruirCadenaTurboAceleradaPar(64)(sec.length, o)  // versión paralela, umbral 64
 
 ==============================================================
 NOTAS IMPORTANTES
 ==============================================================
 
-- Los algoritmos Turbo requieren que n sea potencia de 2 (8, 16, 32...)
-- El costo del oráculo está configurado en 1ms (constante pero caro)
-- El umbral de paralelización puede ajustarse en Benchmark.scala
-- Todas las funciones son puras e inmutables (paradigma funcional)
+- Las versiones Turbo, TurboMejorada y TurboAcelerada (secuenciales y paralelas)
+  requieren que n sea potencia de 2 mayor que 1 (2, 4, 8, ...). Con n = 1 no
+  terminan.
+- El Ingenuo genera las 4^n cadenas candidatas en memoria, por lo que se prueba
+  hasta n = 12 (n = 12 requiere un heap de unos 8 GB).
+- Las versiones paralelas combinan paralelismo de datos (colecciones paralelas
+  .par con scala-parallel-collections) y, en TurboMejoradaPar, paralelismo de
+  tareas (parallel del paquete common). El umbral controla cuándo se paraleliza.
+- El costo del oráculo es configurable. Las tablas del informe se midieron con
+  costo 0 para aislar el efecto de la paralelización sobre el algoritmo.
+- Las funciones de reconstrucción son puras y usan estructuras inmutables; el
+  uso de .head/.get en los casos base se justifica porque el problema garantiza
+  que la cadena existe (ver informe). Los programas de prueba y benchmark usan
+  println y Random, por lo que no son puros.
+
